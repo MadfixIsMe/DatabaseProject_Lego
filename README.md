@@ -1,3 +1,2 @@
-# Autori:
-Andrej Lukáč
-Milan Janica
+# Autory:
+Andrej Lukáč | Milan Janica
