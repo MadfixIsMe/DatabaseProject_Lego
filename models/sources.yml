@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: themes
+      - name: sets
+      - name: inventories
+      - name: inventory_sets
+      - name: inventory_parts
+      - name: parts
+      - name: part_categories
+      - name: colors
