@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_themes
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+
+  - name: stg_sets
+    columns:
+      - name: set_num
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_themes')
+                field: theme_id
+
+  - name: stg_inventories
+    columns:
+      - name: inventory_id
+        data_tests: [unique, not_null]
+      - name: set_num
+        data_tests: [unique, not_null]
+
+  - name: stg_parts
+    columns:
+      - name: part_num
+        data_tests: [unique, not_null]
+      - name: part_category_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_part_categories')
+                field: part_category_id
+
+  - name: stg_part_categories
+    columns:
+      - name: part_category_id
+        data_tests: [unique, not_null]
+
+  - name: stg_colors
+    columns:
+      - name: color_id
+        data_tests: [unique, not_null]
+
+  - name: stg_inventory_parts
+    columns:
+      - name: part_num
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_parts')
+                field: part_num
+              config:
+                severity: warn   # 182 riadkov v zdroji nemá kocku v tabuľke parts
+      - name: color_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_colors')
+                field: color_id
+      - name: quantity
+        data_tests: [not_null]

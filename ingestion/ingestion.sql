@@ -1,5 +1,6 @@
 
 \set ON_ERROR_STOP on
+\connect lego
 \encoding UTF8
 
 CREATE SCHEMA IF NOT EXISTS bronze;
@@ -16,8 +17,8 @@ CREATE TABLE IF NOT EXISTS bronze.sets (
     set_num TEXT,
     name TEXT,
     year TEXT,
-    num_parts TEXT,
-    theme_id TEXT
+    theme_id TEXT,
+    num_parts TEXT
 );
 TRUNCATE bronze.sets;
 \copy bronze.sets FROM 'data/sets.csv' WITH (FORMAT csv, HEADER true)
