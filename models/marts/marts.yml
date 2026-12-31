@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_themes
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+      - name: parent_theme_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_themes')
+                field: theme_id
+      - name: top_level_theme_id
+        data_tests: [not_null]
+
+  - name: dim_colors
+    columns:
+      - name: color_id
+        data_tests: [unique, not_null]
+
+  - name: dim_parts
+    columns:
+      - name: part_num
+        data_tests: [unique, not_null]
+
+  - name: dim_sets
+    columns:
+      - name: set_num
+        data_tests: [unique, not_null]
+      - name: theme_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_themes')
+                field: theme_id
+
+  - name: fct_inventory_parts
+    columns:
+      - name: inventory_id
+        data_tests: [not_null]
+      - name: set_num
+        data_tests: [not_null]
+      - name: part_num
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_parts')
+                field: part_num
+              config:
+                severity: warn   # 182 riadkov nemá diel v katalógu
+      - name: color_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_colors')
+                field: color_id
+      - name: quantity
+        data_tests: [not_null]
