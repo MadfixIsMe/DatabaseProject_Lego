@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: rpt_theme_summary
+    columns:
+      - name: theme_id
+        data_tests: [unique, not_null]
+
+  - name: rpt_part_popularity
+    columns:
+      - name: part_num
+        data_tests: [unique, not_null]
+
+  - name: rpt_color_usage
+    description: "Využitie farieb v setoch."
+    columns:
+      - name: color_id
+        data_tests: [unique, not_null]
+
+  - name: rpt_set_reconciliation
+    columns:
+      - name: set_num
+        data_tests: [unique, not_null]
+      - name: reconciliation_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['match', 'mismatch', 'no_parts_data']
